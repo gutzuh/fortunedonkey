@@ -97,10 +97,6 @@ class SlotApp:
         self.typing_lines      = False
         self.typing_lines_text = ""
 
-        # Live Edit Mode
-        self.edit_mode   = False
-        self.edit_target = 1
-
         # Auto-spin state
         self.auto_spin_active = False
         self.auto_spins       = 10         # default rounds to auto-spin
@@ -145,19 +141,6 @@ class SlotApp:
             if "hotkey_lose" in data: self.hotkey_lose = str(data["hotkey_lose"]).lower()
             if "hotkey_bot" in data:  self.hotkey_bot  = str(data["hotkey_bot"]).lower()
             
-        except Exception:
-            pass
-
-    def save_config(self):
-        """Save UI overrides back to config.json"""
-        try:
-            with open("config.json", "r") as f:
-                data = json.load(f)
-            data["auto_spin_center"] = AUTO_SPIN_CENTER
-            data["lines_pos"] = LINES_POS
-            data["lines_rect"] = [LINES_RECT.x, LINES_RECT.y, LINES_RECT.w, LINES_RECT.h]
-            with open("config.json", "w") as f:
-                json.dump(data, f, indent=2)
         except Exception:
             pass
 
@@ -348,34 +331,6 @@ class SlotApp:
                         self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
                     else:
                         self.screen = pygame.display.set_mode((450, 768), pygame.RESIZABLE)
-                        
-                elif event.key == pygame.K_F1:
-                    self.edit_mode = not self.edit_mode
-                    
-                if self.edit_mode:
-                    if event.key == pygame.K_1: self.edit_target = 1
-                    if event.key == pygame.K_2: self.edit_target = 2
-                    
-                    dx, dy = 0, 0
-                    if event.key == pygame.K_UP:    dy = -1
-                    if event.key == pygame.K_DOWN:  dy = 1
-                    if event.key == pygame.K_LEFT:  dx = -1
-                    if event.key == pygame.K_RIGHT: dx = 1
-                    
-                    if pygame.key.get_mods() & pygame.KMOD_SHIFT:
-                        dx *= 10; dy *= 10
-                        
-                    if dx != 0 or dy != 0:
-                        global AUTO_SPIN_CENTER, LINES_POS, LINES_RECT
-                        if self.edit_target == 1:
-                            AUTO_SPIN_CENTER = (AUTO_SPIN_CENTER[0]+dx, AUTO_SPIN_CENTER[1]+dy)
-                        elif self.edit_target == 2:
-                            LINES_POS = (LINES_POS[0]+dx, LINES_POS[1]+dy)
-                            LINES_RECT.x += dx; LINES_RECT.y += dy
-                            
-                    if event.key == pygame.K_s:
-                        self.save_config()
-                        self.save_text_timer = 90 # Show for 1.5 seconds
 
                 elif self.typing_bet:
                     if event.key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_ESCAPE):
@@ -609,22 +564,6 @@ class SlotApp:
         # Saldo insuficiente warning
         if self.balance < self.bet:
             txt(self.font_mid, "SALDO INSUFICIENTE!", (255, 50, 50), (VIRTUAL_WIDTH//2, 285))
-            
-        # Live Edit Mode Highlights
-        if self.edit_mode:
-            target_name = ""
-            if self.edit_target == 1:
-                pygame.draw.circle(vs, (255,0,0), AUTO_SPIN_CENTER, 36, 2)
-                target_name = "AUTO-RODAR BOTÃO"
-            elif self.edit_target == 2:
-                pygame.draw.rect(vs, (255,0,0), LINES_RECT, 2)
-                target_name = "AUTO-RODAR TEXTO"
-                
-            txt(self.font_mid, f"MODO EDICAO: {target_name}", (255,50,50), (VIRTUAL_WIDTH//2, 260))
-            txt(self.font_small, "Use Setas p/ mover. Shift=Rapido. [1][2] Troca. [S] Salva", (200,200,200), (VIRTUAL_WIDTH//2, 240))
-            
-            if self.save_text_timer > 0:
-                txt(self.font_large, "SALVO COM SUCESSO!", (0,255,0), (VIRTUAL_WIDTH//2, 200))
 
         # Aspect-ratio letterbox scaling
         win_w, win_h = self.screen.get_size()
