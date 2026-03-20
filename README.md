@@ -1,6 +1,6 @@
-# Fortune Tonkey 🎰
+# Fortune Donkey 🎰
 
-**Fortune Tonkey** é um simulador de caça-níqueis virtual construído inteiramente em Python usando a biblioteca `pygame-ce`. 
+**Fortune Donkey** é um simulador de caça-níqueis virtual construído inteiramente em Python usando a biblioteca `pygame-ce`. 
 
 > [!WARNING]
 > **AVISO IMPORTANTE:** Este projeto foi criado EXCLUSIVAMENTE para fins EDUCATIVOS. É um projeto de código aberto, sem fins lucrativos e feito puramente como um exercício de lógica de programação, matemática e design de interfaces. **Ele não utiliza dinheiro real e não deve ser usado para monetização ou exploração comercial.** É apenas uma simulação para fins de estudo e brincadeira.
@@ -17,10 +17,10 @@ Para rodar este jogo, você precisa do Python instalado e do Pygame Community Ed
 
 ```bash
 # Clone este repositório
-git clone https://github.com/SEU-USUARIO/fortune-tonkey.git
+git clone https://github.com/SEU-USUARIO/fortune-donkey.git
 
 # Entre na pasta
-cd fortune-tonkey
+cd fortune-donkey
 
 # Instale o Pygame-CE
 pip install pygame-ce

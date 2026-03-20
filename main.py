@@ -50,7 +50,7 @@ class SlotApp:
     def __init__(self):
         pygame.init()
         self.screen = pygame.display.set_mode((450, 768), pygame.RESIZABLE)
-        pygame.display.set_caption("Fortune Tonkey")
+        pygame.display.set_caption("Fortune Donkey")
         self.virtual_surface = pygame.Surface((VIRTUAL_WIDTH, VIRTUAL_HEIGHT))
         self.clock   = pygame.time.Clock()
         self.is_fullscreen = False
